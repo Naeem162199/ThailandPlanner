@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Your Perfect Thailand Journey</title>
+  <style>
+    :root {
+      --bg: #07151f;
+      --bg-soft: #0d2331;
+      --card: rgba(255,255,255,0.085);
+      --card-solid: #102a3a;
+      --line: rgba(255,255,255,0.14);
+      --text: #f5fbff;
+      --muted: #a9bfcc;
+      --accent: #39d9c8;
+      --accent-2: #ffd166;
+      --accent-3: #ff7a59;
+      --green: #55d187;
+      --red: #ff5f6d;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(57,217,200,.24), transparent 28%),
+        radial-gradient(circle at 82% 16%, rgba(255,209,102,.16), transparent 32%),
+        linear-gradient(180deg, #06131d 0%, #07151f 45%, #081925 100%);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(7,21,31,.76);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -.03em;
+      font-size: 1.08rem;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, var(--accent), #1a8fff);
+      box-shadow: 0 12px 30px rgba(57,217,200,.22);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 13px 21px;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: .95rem;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #65f2b8); color: #04202b; box-shadow: 0 18px 42px rgba(57,217,200,.22); }
+    .btn-secondary { background: rgba(255,255,255,.09); color: var(--text); border: 1px solid rgba(255,255,255,.13); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,.12); }
+    .btn-small { padding: 10px 14px; font-size: .86rem; }
+    .btn-wide { width: 100%; padding: 16px 22px; }
+
+    .hero { position: relative; padding: 82px 0 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      color: #d6fffb;
+      border: 1px solid rgba(57,217,200,.24);
+      background: rgba(57,217,200,.08);
+      border-radius: 999px;
+      font-weight: 760;
+      font-size: .86rem;
+    }
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      line-height: .92;
+      letter-spacing: -.075em;
+      max-width: 880px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+      line-height: 1.65;
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .flow-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 34px;
+      max-width: 680px;
+    }
+    .flow-step {
+      padding: 18px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+    }
+    .flow-step b { display:block; font-size:1.05rem; color:#fff; margin-bottom: 4px; }
+    .flow-step span { color: var(--muted); font-size:.87rem; line-height: 1.45; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 540px;
+      border-radius: 38px;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(57,217,200,.18), rgba(255,209,102,.1)),
+        radial-gradient(circle at 60% 12%, rgba(255,255,255,.18), transparent 20%),
+        #0b2230;
+      border: 1px solid rgba(255,255,255,.11);
+      box-shadow: var(--shadow);
+    }
+    .sun { position:absolute; right:52px; top:44px; width:82px; height:82px; border-radius:50%; background: radial-gradient(circle, #fff2ac, #ffb84e 70%); box-shadow: 0 0 80px rgba(255,209,102,.36); }
+    .mountains, .islands { position: absolute; inset: auto 0 0 0; height: 55%; }
+    .mountains::before, .mountains::after {
+      content:""; position:absolute; bottom: 78px; width: 62%; height: 64%; background: linear-gradient(135deg,#1e6a71,#0f3f50); clip-path: polygon(0 100%, 45% 0, 100% 100%); opacity:.95;
+    }
+    .mountains::before { left: -8%; }
+    .mountains::after { right: -15%; bottom: 52px; opacity:.7; transform: scale(.9); }
+    .water { position:absolute; left:0; right:0; bottom:0; height: 160px; background: linear-gradient(180deg, rgba(57,217,200,.16), rgba(26,143,255,.24)); }
+    .wave { position:absolute; height: 2px; background: rgba(255,255,255,.32); border-radius:999px; }
+    .wave.w1 { width: 190px; left: 52px; bottom: 108px; }
+    .wave.w2 { width: 130px; right: 80px; bottom: 72px; }
+    .wave.w3 { width: 90px; left: 190px; bottom: 46px; opacity:.6; }
+    .floating-card {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 34px;
+      background: rgba(6,19,29,.72);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .mini-flow { display:grid; gap:12px; margin-top:12px; }
+    .mini-row { display:flex; align-items:center; gap:10px; color:var(--muted); }
+    .mini-dot { width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow: 0 0 20px rgba(57,217,200,.7); }
+    .mini-dash { flex: 1; height:1px; min-width: 22px; background:rgba(255,255,255,.22); }
+
+    section { padding: 70px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom: 26px; }
+    .section-head h2 { margin:0; font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing:-.055em; line-height:1; }
+    .section-head p { margin:0; color:var(--muted); max-width:560px; line-height:1.6; }
+
+    .journey-workspace {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .form-card, .result-card, .map-card, .panel {
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .form-card, .result-card, .panel { padding:24px; }
+    .field { margin-bottom:21px; }
+    .field label { display:flex; justify-content:space-between; gap: 14px; color:#eefaff; font-weight:800; margin-bottom:10px; }
+    .select-row { display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; }
+    select, input[type="range"], input[type="number"] { width:100%; }
+    select, input[type="number"] {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 13px 14px;
+      outline: none;
+      font-weight:740;
+    }
+    select option { background: #102a3a; color: #fff; }
+    input[type="range"] { accent-color: var(--accent); }
+    .reverse-range { direction: rtl; }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; }
+    .chip input { display:none; }
+    .chip span {
+      display:inline-flex; align-items:center; gap:7px;
+      padding:10px 13px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);
+      color:var(--muted);
+      cursor:pointer;
+      font-weight:760;
+      transition:.18s ease;
+    }
+    .chip input:checked + span { background:rgba(57,217,200,.18); color:#ecfffd; border-color:rgba(57,217,200,.5); }
+    .range-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:.83rem; margin-top:5px; }
+    .interests { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; }
+    .helper-note { color: var(--muted); font-size: .9rem; line-height: 1.55; margin: 12px 0 0; }
+
+    .generation-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(57,217,200,.08);
+      border: 1px solid rgba(57,217,200,.18);
+      margin-bottom: 18px;
+    }
+    .status-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: rgba(57,217,200,.14);
+      flex: 0 0 auto;
+    }
+    .generation-status strong { display:block; margin-bottom: 2px; }
+    .generation-status p { margin:0; color:var(--muted); line-height: 1.45; }
+    .pending-card {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      border: 1px dashed rgba(255,255,255,.18);
+      border-radius: 24px;
+      background: rgba(255,255,255,.04);
+      padding: 30px;
+    }
+    .pending-card h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.045em; margin: 12px 0 8px; }
+    .pending-card p { color: var(--muted); max-width: 520px; margin: 0 auto; line-height: 1.6; }
+    .hidden { display: none !important; }
+
+    .route-header {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+    .route-header h2 { margin: 12px 0 8px; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.06em; line-height: 1; }
+    .muted { color:var(--muted); line-height:1.55; }
+    .itinerary { position:relative; display:grid; gap:0; margin:20px 0; padding-left: 10px; }
+    .stop { display:grid; grid-template-columns: 26px 1fr; gap:12px; position:relative; padding-bottom:16px; }
+    .stop:not(:last-child)::after { content:""; position:absolute; left:12px; top:26px; bottom:0; width:2px; background:rgba(255,255,255,.14); }
+    .stop-dot { width:26px; height:26px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#65f2b8); z-index:1; box-shadow:0 0 20px rgba(57,217,200,.26); }
+    .stop-card { padding:13px 14px; border-radius:17px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); display:flex; justify-content:space-between; gap:12px; align-items: center; }
+    .stop-card strong { letter-spacing:-.02em; }
+    .stop-card span { color:var(--accent-2); font-weight:900; }
+    .stop-card button { color: var(--muted); background: transparent; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; cursor: pointer; padding: 7px 10px; }
+    .stop-card button:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+    .route-actions { display:flex; flex-wrap:wrap; gap:10px; margin: 8px 0 0; }
+
+    .complexity-card { margin-top:18px; padding:18px; border-radius:22px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); }
+    .meter-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .status { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; font-weight:900; white-space: nowrap; }
+    .status.good { background:rgba(85,209,135,.16); color:#afffd0; }
+    .status.mid { background:rgba(255,209,102,.16); color:#ffe7a3; }
+    .status.bad { background:rgba(255,95,109,.16); color:#ffc3c8; }
+    .meter-bar { height:12px; border-radius:999px; background:rgba(255,255,255,.11); overflow:hidden; margin:15px 0 9px; }
+    .meter-fill { height:100%; width:30%; border-radius:inherit; background:linear-gradient(90deg,var(--green),var(--accent-2),var(--red)); transition:.3s ease; }
+    .warning { color:#ffd7dc; margin:9px 0 0; line-height:1.55; }
+
+    .map-layout { display: grid; grid-template-columns: 1.18fr .82fr; gap: 22px; align-items: stretch; }
+    .map-card { position:relative; min-height: 720px; overflow:hidden; padding: 26px; }
+    .map-bg {
+      position:absolute; inset: 18px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(36,133,160,.22), rgba(46,104,65,.1)),
+        radial-gradient(circle at 50% 17%, rgba(57,217,200,.18), transparent 17%),
+        radial-gradient(circle at 64% 68%, rgba(255,209,102,.12), transparent 19%);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .thai-shape {
+      position:absolute;
+      left: 25%; top: 6%; width: 47%; height: 88%;
+      background: linear-gradient(180deg, rgba(57,217,200,.32), rgba(102,242,184,.18) 38%, rgba(255,209,102,.2) 100%);
+      clip-path: polygon(46% 0, 61% 5%, 54% 17%, 66% 28%, 58% 40%, 68% 52%, 62% 64%, 78% 77%, 68% 100%, 45% 96%, 50% 82%, 35% 70%, 41% 56%, 28% 43%, 36% 29%, 25% 16%, 34% 7%);
+      filter: drop-shadow(0 28px 45px rgba(0,0,0,.24));
+      opacity:.88;
+    }
+    #routeSvg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+    .pin {
+      position:absolute;
+      transform: translate(-50%, -50%);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 6px 10px 6px 7px;
+      border-radius: 999px;
+      color:#eafffb;
+      background: rgba(3,18,26,.73);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(12px);
+      font-size:.78rem;
+      font-weight: 800;
+      letter-spacing:.02em;
+      text-transform: uppercase;
+      cursor:pointer;
+      transition: all .18s ease;
+      z-index:3;
+      white-space:nowrap;
+    }
+    .pin::before { content:""; width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px rgba(57,217,200,.12), 0 0 20px rgba(57,217,200,.72); }
+    .pin:hover, .pin.in-route { transform: translate(-50%, -54%) scale(1.04); background: rgba(57,217,200,.18); border-color:rgba(57,217,200,.55); }
+    .pin.hidden-gem::before { background: var(--accent-2); box-shadow:0 0 0 5px rgba(255,209,102,.13), 0 0 20px rgba(255,209,102,.6); }
+    .pin.popular.dim:not(.in-route) { opacity:.28; }
+    .pin.hidden-gem:not(.show):not(.in-route) { opacity:0; pointer-events:none; transform: translate(-50%,-50%) scale(.88); }
+    body:not(.generated) .pin { opacity: .18; pointer-events: none; }
+    body:not(.generated) #routeSvg { display: none; }
+    .map-overlay {
+      position: absolute;
+      inset: 18px;
+      border-radius: 28px;
+      display: grid;
+      place-items: center;
+      z-index: 8;
+      background: rgba(6,19,29,.64);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    body.generated .map-overlay { display: none; }
+    .map-overlay h3 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.5rem); letter-spacing: -.05em; }
+    .map-overlay p { margin: 0 auto; color: var(--muted); line-height: 1.55; max-width: 470px; }
+    .legend {
+      position:absolute;
+      left: 40px; bottom: 40px; z-index:4;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .legend span { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border-radius:999px; background:rgba(3,18,26,.65); border:1px solid rgba(255,255,255,.12); color:var(--muted); font-size:.82rem; }
+    .legend i { width:9px; height:9px; border-radius:50%; background:var(--accent); display:block; }
+    .legend .gold i { background:var(--accent-2); }
+
+    .panel + .panel { margin-top: 18px; }
+    .panel h3 { margin:0 0 12px; font-size:1.35rem; letter-spacing:-.03em; }
+    .pill-grid { display:flex; flex-wrap:wrap; gap:9px; margin-top:13px; }
+    .pill { padding:9px 12px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); color:#e8f7fc; font-weight:700; font-size:.86rem; }
+    .mini-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top:14px; }
+    .mini-box { padding:14px; border-radius:18px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.08); }
+    .mini-box small { display:block; color:var(--muted); margin-bottom:5px; }
+    .mini-box strong { font-size:1.05rem; }
+    .toggle-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.1); }
+    .switch { position:relative; display:inline-block; width:58px; height:32px; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider-switch { position:absolute; cursor:pointer; inset:0; background:rgba(255,255,255,.14); transition:.2s; border-radius:999px; border:1px solid rgba(255,255,255,.12); }
+    .slider-switch:before { position:absolute; content:""; height:24px; width:24px; left:4px; top:3px; background:white; border-radius:50%; transition:.2s; }
+    .switch input:checked + .slider-switch { background:rgba(57,217,200,.55); }
+    .switch input:checked + .slider-switch:before { transform:translateX(25px); }
+    .travel-output { margin-top: 14px; padding: 15px; border-radius: 18px; background: rgba(57,217,200,.08); border: 1px solid rgba(57,217,200,.17); }
+    .travel-output ul { margin:10px 0 0; padding-left:20px; color:#dffaf7; line-height:1.75; }
+    .recommend { color:#07151f; background:var(--accent-2); display:inline-flex; padding:7px 10px; border-radius:999px; font-weight:900; font-size:.83rem; margin-top:10px; }
+
+    .budget-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-top:18px; }
+    .budget-item { padding:18px; border-radius:22px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); }
+    .budget-item span { color:var(--muted); display:block; margin-bottom:8px; }
+    .budget-item strong { font-size:1.6rem; letter-spacing:-.04em; }
+    .total-box { margin-top:16px; padding:22px; border-radius:24px; background:linear-gradient(135deg, rgba(57,217,200,.2), rgba(255,209,102,.14)); border:1px solid rgba(57,217,200,.2); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .total-box strong { font-size: clamp(2rem, 5vw, 3.3rem); letter-spacing:-.06em; color:#fff; }
+
+    .feature-strip { display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+    .feature { padding:24px; border-radius:24px; background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.09); }
+    .feature .icon { width:44px; height:44px; display:grid; place-items:center; border-radius:15px; background:rgba(57,217,200,.13); margin-bottom:16px; font-size:1.25rem; }
+    .feature h3 { margin:0 0 8px; letter-spacing:-.03em; }
+    .feature p { color:var(--muted); margin:0; line-height:1.55; }
+    .cta {
+      margin: 60px 0 28px;
+      padding: 54px;
+      border-radius: 34px;
+      text-align:center;
+      background:
+        radial-gradient(circle at 28% 20%, rgba(57,217,200,.28), transparent 26%),
+        radial-gradient(circle at 76% 70%, rgba(255,209,102,.2), transparent 30%),
+        rgba(255,255,255,.075);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+    }
+    .cta h2 { margin:0 0 12px; font-size: clamp(2rem, 4vw, 4rem); letter-spacing:-.06em; }
+    .cta p { color:var(--muted); margin:0 auto 22px; max-width:620px; line-height:1.6; }
+    footer { padding:30px 0 48px; color:var(--muted); border-top:1px solid rgba(255,255,255,.08); }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .journey-workspace, .map-layout { grid-template-columns: 1fr; }
+      .hero-visual { min-height:440px; }
+      .map-card { min-height:680px; }
+      .budget-grid, .feature-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display:none; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 26px, 1180px); }
+      .hero { padding-top: 54px; }
+      .flow-strip, .budget-grid, .feature-strip, .mini-grid, .select-row, .interests { grid-template-columns: 1fr; }
+      .section-head, .route-header { align-items:start; flex-direction:column; }
+      .map-card { min-height: 620px; padding:14px; }
+      .map-bg, .map-overlay { inset: 10px; }
+      .pin { font-size:.63rem; padding:5px 7px 5px 6px; }
+      .pin::before { width:8px; height:8px; }
+      .legend { left: 22px; bottom: 22px; }
+      .cta { padding:32px 20px; }
+      .total-box { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Thailand Journey home">
+        <span class="brand-mark">🗺️</span>
+        <span>Thailand Journey Builder</span>
+      </a>
+      <div class="nav-links">
+        <a href="#planner">Planner</a>
+        <a href="#map">Journey Map</a>
+        <a href="#budget">Budget</a>
+        <a href="#hidden-gems">Hidden Gems</a>
+      </div>
+      <a class="btn btn-primary" href="#planner">Start Planning</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✨ Preference-first Thailand planner</span>
+          <h1>Design Your Perfect Thailand Journey</h1>
+          <p>Choose your travel style first, generate a smart route with one click, then customize the map until the journey feels right for your group.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#planner">Start Planning</a>
+            <a class="btn btn-secondary" href="#map">Preview Map</a>
+          </div>
+          <div class="flow-strip" aria-label="Landing page flow">
+            <div class="flow-step"><b>1. Set preferences</b><span>Length, group type, vibe, interests, and budget style.</span></div>
+            <div class="flow-step"><b>2. Generate map</b><span>The page creates a suggested route only after clicking the button.</span></div>
+            <div class="flow-step"><b>3. Customize</b><span>Add or remove destinations and instantly review travel complexity.</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Thailand travel visual">
+          <div class="sun"></div>
+          <div class="mountains"></div>
+          <div class="water"></div>
+          <div class="wave w1"></div>
+          <div class="wave w2"></div>
+          <div class="wave w3"></div>
+          <div class="floating-card">
+            <strong>Smoother journey flow</strong>
+            <div class="mini-flow">
+              <div class="mini-row"><span class="mini-dot"></span> Preferences <span class="mini-dash"></span> Generate</div>
+              <div class="mini-row"><span class="mini-dot"></span> Smart route <span class="mini-dash"></span> Map</div>
+              <div class="mini-row"><span class="mini-dot"></span> Customize <span class="mini-dash"></span> Update</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="planner">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Step 1 · Preferences</span>
+            <h2>Tell us your travel style first.</h2>
+          </div>
+          <p>The map stays simple until the user clicks the generate button. This creates a calmer landing page experience and makes the journey feel guided.</p>
+        </div>
+
+        <div class="journey-workspace">
+          <div class="form-card">
+            <div class="field">
+              <label for="tripLength">Trip Length <span id="tripLengthLabel">8 Nights</span></label>
+              <select id="tripLength">
+                <option value="4">4 Nights</option>
+                <option value="6">6 Nights</option>
+                <option value="8" selected>8 Nights</option>
+                <option value="10">10 Nights</option>
+                <option value="14">14 Nights</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Group Type</label>
+              <div class="chips" id="groupType">
+                <label class="chip"><input type="radio" name="group" value="Solo"><span>Solo</span></label>
+                <label class="chip"><input type="radio" name="group" value="Couple"><span>Couple</span></label>
+                <label class="chip"><input type="radio" name="group" value="Friends" checked><span>Friends</span></label>
+                <label class="chip"><input type="radio" name="group" value="Family"><span>Family</span></label>
+                <label class="chip"><input type="radio" name="group" value="Corporate"><span>Corporate</span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="adventureRange">Travel Style <span id="styleOne">70% Adventure</span></label>
+              <input class="reverse-range" type="range" id="adventureRange" min="0" max="100" value="70">
+              <div class="range-labels"><span>Adventure</span><span>Luxury</span></div>
+            </div>
+            <div class="field">
+              <label for="partyRange">Mood <span id="styleTwo">40% Party</span></label>
+              <input class="reverse-range" type="range" id="partyRange" min="0" max="100" value="40">
+              <div class="range-labels"><span>Party</span><span>Quiet</span></div>
+            </div>
+            <div class="field">
+              <label for="hiddenRange">Discovery <span id="styleThree">70% Hidden Gems</span></label>
+              <input type="range" id="hiddenRange" min="0" max="100" value="70">
+              <div class="range-labels"><span>Tourist</span><span>Hidden Gems</span></div>
+            </div>
+
+            <div class="field">
+              <label>Interests Selection</label>
+              <div class="interests" id="interests">
+                <label class="chip"><input type="checkbox" value="Beaches"><span>Beaches</span></label>
+                <label class="chip"><input type="checkbox" value="Islands" checked><span>Islands</span></label>
+                <label class="chip"><input type="checkbox" value="Road Trips" checked><span>Road Trips</span></label>
+                <label class="chip"><input type="checkbox" value="Nature" checked><span>Nature</span></label>
+                <label class="chip"><input type="checkbox" value="Temples"><span>Temples</span></label>
+                <label class="chip"><input type="checkbox" value="Cafés" checked><span>Cafés</span></label>
+                <label class="chip"><input type="checkbox" value="Food"><span>Food</span></label>
+                <label class="chip"><input type="checkbox" value="Luxury Resorts"><span>Luxury Resorts</span></label>
+                <label class="chip"><input type="checkbox" value="Nightlife"><span>Nightlife</span></label>
+                <label class="chip"><input type="checkbox" value="Diving"><span>Diving</span></label>
+                <label class="chip"><input type="checkbox" value="Photography" checked><span>Photography</span></label>
+                <label class="chip"><input type="checkbox" value="Hidden Gems" checked><span>Hidden Gems</span></label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-wide" id="generateJourney" type="button">Generate My Thailand Journey</button>
+            <p class="helper-note" id="changeHint">The route and map will appear only after generation.</p>
+          </div>
+
+          <div class="result-card">
+            <div class="generation-status">
+              <span class="status-icon">🧭</span>
+              <div>
+                <strong id="generationTitle">Ready when you are</strong>
+                <p id="generationCopy">Set your preferences, then generate a route. After that, every update can refresh the map and itinerary.</p>
+              </div>
+            </div>
+
+            <div id="pendingRoute" class="pending-card">
+              <div>
+                <span class="eyebrow">Step 2 · Generated Route</span>
+                <h3>Your route will appear here</h3>
+                <p>No map clutter yet. The user first completes the planner, then sees a route, travel time, complexity meter, and customization options.</p>
+              </div>
+            </div>
+
+            <div id="routeResult" class="hidden">
+              <div class="route-header">
+                <div>
+                  <span class="eyebrow">Generated Route</span>
+                  <h2 id="routeTitle">Your Thailand Route</h2>
+                  <p class="muted" id="routeSummary">8 nights · Friends · Road Trips, Nature, Islands</p>
+                </div>
+                <button class="btn btn-ghost btn-small" id="regenerateRoute" type="button">Regenerate</button>
+              </div>
+              <div class="itinerary" id="itinerary"></div>
+              <div class="route-actions">
+                <button class="btn btn-secondary btn-small" id="scrollToMap" type="button">Review on Map</button>
+                <button class="btn btn-ghost btn-small" id="resetCustom" type="button">Reset Smart Route</button>
+              </div>
+
+              <div class="complexity-card">
+                <div class="meter-top">
+                  <div>
+                    <strong>Travel Complexity Meter</strong>
+                    <div class="muted" id="travelHours">Travel Time: 8 Hours Total</div>
+                  </div>
+                  <span class="status good" id="complexityStatus">🟢 Efficient</span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+                <p class="warning" id="warningText">This route keeps transit controlled, so the group has more time for experiences.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Step 3 · Journey Map</span>
+            <h2>Review the route, then customize.</h2>
+          </div>
+          <p>After generation, the map highlights the suggested journey. Click any destination to add or remove it from your route and update the complexity meter.</p>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-card" id="mapCard">
+            <div class="map-bg"></div>
+            <div class="thai-shape"></div>
+            <svg id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div id="pinsLayer"></div>
+            <div class="map-overlay">
+              <div>
+                <h3>Generate first, map second</h3>
+                <p>This keeps the experience focused. Once preferences are submitted, the route line and destination pins become interactive.</p>
+                <a class="btn btn-primary" href="#planner" style="margin-top:18px;">Go to Planner</a>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i></i> Tourist favorites</span>
+              <span class="gold"><i></i> Hidden gems</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <h3 id="regionTitle">Generated route insight</h3>
+              <p class="muted" id="regionCopy">Generate your journey first. Then click any map pin to see the region vibe, recommended stay, and why it may fit your trip.</p>
+              <div class="pill-grid" id="vibePills">
+                <span class="pill">Preferences first</span><span class="pill">Map after click</span><span class="pill">Customizable</span>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-box"><small>Recommended Stay</small><strong id="stayText">—</strong></div>
+                <div class="mini-box"><small>Popular Places</small><strong id="popularText">—</strong></div>
+              </div>
+              <div class="toggle-row" id="hidden-gems">
+                <div>
+                  <strong>Hidden Gem Layer</strong>
+                  <div class="muted">Fade tourist favorites and highlight lesser-known gems.</div>
+                </div>
+                <label class="switch" aria-label="Show hidden gems">
+                  <input type="checkbox" id="hiddenToggle" checked>
+                  <span class="slider-switch"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Travel Time Overlay</h3>
+              <div class="select-row">
+                <select id="fromDest" aria-label="From destination"></select>
+                <select id="toDest" aria-label="To destination"></select>
+              </div>
+              <div class="travel-output" id="travelOutput"></div>
+            </div>
+
+            <div class="panel">
+              <h3>Customize Route</h3>
+              <p class="muted" id="selectedText">Generate a route first. Then click map pins to add or remove destinations.</p>
+              <button class="btn btn-ghost" id="clearRoute" type="button">Clear Manual Selection</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Budget Calculator</span>
+            <h2>Estimate cost per person.</h2>
+          </div>
+          <p>Budget updates based on trip length, hotel level, transport, and food style. Numbers are sample planning estimates and can be customized.</p>
+        </div>
+
+        <div class="form-card">
+          <div class="select-row">
+            <div class="field">
+              <label for="groupSize">Group size</label>
+              <input type="number" id="groupSize" min="1" max="30" value="8">
+            </div>
+            <div class="field">
+              <label for="hotelType">Hotels</label>
+              <select id="hotelType">
+                <option value="budget">Budget</option>
+                <option value="mid" selected>Mid-range</option>
+                <option value="premium">Premium</option>
+                <option value="luxury">Luxury</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="transportType">Transport</label>
+              <select id="transportType">
+                <option value="public">Public + Taxi</option>
+                <option value="cars" selected>2 Rental Cars</option>
+                <option value="private">Private Van</option>
+                <option value="flights">Domestic Flights</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="foodType">Food</label>
+              <select id="foodType">
+                <option value="street">Street Food</option>
+                <option value="mix" selected>Mix</option>
+                <option value="dining">Dining</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="budget-grid">
+            <div class="budget-item"><span>Flights</span><strong id="flightCost">$320</strong></div>
+            <div class="budget-item"><span>Hotels</span><strong id="hotelCost">$280</strong></div>
+            <div class="budget-item"><span>Food</span><strong id="foodCost">$180</strong></div>
+            <div class="budget-item"><span>Transport</span><strong id="transportCost">$90</strong></div>
+          </div>
+          <div class="total-box">
+            <div>
+              <span class="muted">Estimated Total</span>
+              <strong id="totalCost">$870</strong>
+            </div>
+            <div class="muted">Per Person · based on selected route and travel style</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="feature-strip">
+          <div class="feature"><div class="icon">🧭</div><h3>Guided Flow</h3><p>The user enters preferences first, so the map does not feel overwhelming from the start.</p></div>
+          <div class="feature"><div class="icon">🗺️</div><h3>Generated Map</h3><p>The suggested route appears visually after one clear action: Generate My Thailand Journey.</p></div>
+          <div class="feature"><div class="icon">⚙️</div><h3>Easy Updates</h3><p>Users can regenerate from preferences or manually add and remove destinations from the map.</p></div>
+        </div>
+        <div class="cta">
+          <h2>Ready to build a Thailand trip that actually works?</h2>
+          <p>Start with your trip length, choose your vibe, generate the route, then customize it until travel time and destination mix feel right.</p>
+          <a class="btn btn-primary" href="#planner">Start Planning</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Thailand Journey Builder · Preference-first landing page prototype</span>
+      <span>Planner · Generated Map · Itinerary · Budget</span>
+    </div>
+  </footer>
+
+  <script>
+    const destinations = [
+      { name:'Bangkok', x:56, y:45, type:'popular', tags:['Food','Nightlife','Temples','Shopping'], region:'Bangkok & Central Thailand' },
+      { name:'Chiang Mai', x:55, y:19, type:'popular', tags:['Mountains','Road Trips','Cafés','Culture'], region:'Northern Thailand' },
+      { name:'Pai', x:32, y:18, type:'popular', tags:['Road Trips','Cafés','Nature','Slow Travel'], region:'Northern Thailand' },
+      { name:'Chiang Rai', x:51, y:8, type:'popular', tags:['Culture','Temples','Photography','Tea Hills'], region:'Northern Thailand' },
+      { name:'Mae Hong Son', x:38, y:30, type:'hidden', tags:['Hidden Gems','Road Trips','Mountains','Photography'], region:'Hidden Northern Loop' },
+      { name:'Chiang Dao', x:47, y:25, type:'hidden', tags:['Hidden Gems','Nature','Mountains','Quiet'], region:'Hidden Northern Escape' },
+      { name:'Kanchanaburi', x:35, y:43, type:'popular', tags:['Nature','History','River Stays','Road Trips'], region:'Western Thailand' },
+      { name:'Pattaya', x:72, y:47, type:'popular', tags:['Beach','Nightlife','Activities','Quick Escape'], region:'Eastern Thailand' },
+      { name:'Khao Sok', x:66, y:63, type:'hidden', tags:['Nature','Hidden Gems','Adventure','Photography'], region:'Southern Nature' },
+      { name:'Krabi', x:49, y:75, type:'popular', tags:['Beaches','Islands','Photography','Adventure'], region:'Andaman Coast' },
+      { name:'Phuket', x:58, y:81, type:'popular', tags:['Beaches','Luxury Resorts','Nightlife','Food'], region:'Andaman Coast' },
+      { name:'Koh Yao Noi', x:68, y:84, type:'hidden', tags:['Hidden Gems','Islands','Quiet','Photography'], region:'Hidden Island Escape' },
+      { name:'Koh Lanta', x:50, y:89, type:'hidden', tags:['Hidden Gems','Beaches','Diving','Quiet'], region:'Slow Andaman Island' },
+      { name:'Koh Samui', x:30, y:77, type:'popular', tags:['Beaches','Luxury Resorts','Food','Nightlife'], region:'Gulf Islands' },
+      { name:'Koh Phangan', x:28, y:85, type:'popular', tags:['Party','Beaches','Nature','Hidden Gems'], region:'Gulf Islands' },
+      { name:'Koh Tao', x:31, y:93, type:'popular', tags:['Diving','Beaches','Adventure','Photography'], region:'Diving Island' }
+    ];
+
+    const regionData = {
+      'Chiang Mai': { title:'Northern Thailand', copy:'Mountains, road trips, cafés, culture, misty viewpoints, and slow travel days.', vibe:['Mountains','Road trips','Cafés','Culture'], stay:'3–7 days', popular:'Chiang Mai, Pai, Chiang Rai' },
+      'Pai': { title:'Northern Thailand', copy:'Curvy road trips, sunset viewpoints, bamboo bridges, cafés, and relaxed mountain energy.', vibe:['Road trips','Cafés','Nature','Slow travel'], stay:'2–4 days', popular:'Pai Canyon, Yun Lai, Lod Cave' },
+      'Chiang Rai': { title:'Northern Thailand', copy:'Art temples, tea plantations, borderland culture, and calm scenic day trips.', vibe:['Culture','Temples','Tea hills','Photography'], stay:'1–3 days', popular:'White Temple, Blue Temple, Golden Triangle' },
+      'Mae Hong Son': { title:'Hidden Northern Loop', copy:'A cinematic road-trip region with mountain passes, quiet towns, caves, and village stays.', vibe:['Hidden gems','Road trips','Mountains','Photography'], stay:'3–5 days', popular:'Mae Hong Son Loop, Ban Rak Thai' },
+      'Chiang Dao': { title:'Hidden Northern Escape', copy:'Limestone mountains, caves, hot springs, and a peaceful alternative to busy Chiang Mai.', vibe:['Hidden gems','Nature','Mountains','Quiet'], stay:'1–3 days', popular:'Chiang Dao Cave, Doi Luang' },
+      'Bangkok': { title:'Bangkok & Central Thailand', copy:'Rooftop nights, temples, food streets, markets, malls, river views, and easy connections.', vibe:['Food','Nightlife','Temples','Shopping'], stay:'2–4 days', popular:'Grand Palace, Chinatown, Ari, Thonglor' },
+      'Kanchanaburi': { title:'Western Thailand', copy:'Waterfalls, river stays, history, train journeys, and beautiful nature close to Bangkok.', vibe:['Nature','History','River stays','Road trips'], stay:'1–3 days', popular:'Erawan Falls, River Kwai' },
+      'Pattaya': { title:'Eastern Thailand', copy:'Beach city energy, nightlife, islands nearby, water activities, and short transfers from Bangkok.', vibe:['Beach','Nightlife','Activities','Quick escape'], stay:'1–3 days', popular:'Koh Larn, Jomtien, Sanctuary of Truth' },
+      'Khao Sok': { title:'Southern Nature', copy:'Rainforest, limestone cliffs, floating lake bungalows, kayaking, and dramatic nature.', vibe:['Nature','Hidden gems','Adventure','Photography'], stay:'2–3 days', popular:'Cheow Lan Lake, jungle hikes' },
+      'Krabi': { title:'Andaman Coast', copy:'Limestone cliffs, island hopping, Railay sunsets, beaches, and easy ferry connections.', vibe:['Beaches','Islands','Photography','Adventure'], stay:'2–4 days', popular:'Ao Nang, Railay, Phi Phi' },
+      'Phuket': { title:'Andaman Coast', copy:'Big-island convenience, resorts, nightlife, beaches, cafés, and many day-trip options.', vibe:['Beaches','Luxury resorts','Nightlife','Food'], stay:'3–5 days', popular:'Old Phuket Town, Patong, Kata' },
+      'Koh Yao Noi': { title:'Hidden Island Escape', copy:'Quiet island roads, scenic bays, boutique stays, and the perfect slow island reset.', vibe:['Hidden gems','Islands','Quiet','Photography'], stay:'2–4 days', popular:'Rice fields, Phang Nga views' },
+      'Koh Lanta': { title:'Slow Andaman Island', copy:'Long beaches, sunsets, relaxed cafés, diving trips, and less crowded island life.', vibe:['Hidden gems','Beaches','Diving','Quiet'], stay:'2–5 days', popular:'Long Beach, Old Town' },
+      'Koh Samui': { title:'Gulf Islands', copy:'Resorts, beaches, viewpoints, wellness, nightlife, and quick ferries to nearby islands.', vibe:['Beaches','Luxury resorts','Food','Nightlife'], stay:'3–5 days', popular:'Chaweng, Lamai, Fisherman’s Village' },
+      'Koh Phangan': { title:'Gulf Islands', copy:'Party nights, hidden beaches, yoga retreats, jungle viewpoints, and a split personality island.', vibe:['Party','Beaches','Nature','Hidden gems'], stay:'2–4 days', popular:'Haad Rin, Bottle Beach' },
+      'Koh Tao': { title:'Diving Island', copy:'Diving schools, viewpoints, small beaches, snorkeling, and compact island adventures.', vibe:['Diving','Beaches','Adventure','Photography'], stay:'2–4 days', popular:'Sairee, John-Suwan Viewpoint' }
+    };
+
+    const travelTimes = {
+      'Bangkok|Chiang Mai': { rows:['✈ Flight: 1h 15m','🚗 Drive: 9–10h','🚆 Train: 11–13h'], rec:'Flight', hours:1.25 },
+      'Bangkok|Phuket': { rows:['✈ Flight: 1h 30m','🚗 Drive: 12h+'], rec:'Flight', hours:1.5 },
+      'Bangkok|Khao Sok': { rows:['✈ Flight + Drive: 4–5h','🚆 Train + Drive: 12–14h'], rec:'Flight + Drive', hours:4.5 },
+      'Bangkok|Kanchanaburi': { rows:['🚗 Drive: 2.5–3h','🚆 Train: 3h+'], rec:'Drive', hours:3 },
+      'Bangkok|Pattaya': { rows:['🚗 Drive: 2–2.5h'], rec:'Drive', hours:2.25 },
+      'Chiang Mai|Pai': { rows:['🚗 Drive: 3–3.5h','🚌 Minivan: 3–4h'], rec:'Drive', hours:3.25 },
+      'Chiang Mai|Chiang Rai': { rows:['🚗 Drive: 3–3.5h','🚌 Bus: 3.5–4h'], rec:'Drive', hours:3.5 },
+      'Chiang Mai|Chiang Dao': { rows:['🚗 Drive: 1.5–2h'], rec:'Drive', hours:2 },
+      'Pai|Mae Hong Son': { rows:['🚗 Drive: 2.5–3h'], rec:'Drive', hours:3 },
+      'Khao Sok|Koh Yao Noi': { rows:['🚗 Drive + ⛴ Ferry: 4–5h'], rec:'Private transfer + Ferry', hours:4.5 },
+      'Khao Sok|Krabi': { rows:['🚗 Drive: 2.5–3h'], rec:'Drive', hours:3 },
+      'Koh Yao Noi|Krabi': { rows:['⛴ Ferry: 40–60 min'], rec:'Ferry', hours:1 },
+      'Phuket|Krabi': { rows:['⛴ Ferry: 2–2.5h','🚗 Drive: 3h'], rec:'Ferry for views', hours:2.5 },
+      'Phuket|Koh Yao Noi': { rows:['⛴ Ferry/speedboat: 30–60 min'], rec:'Ferry', hours:1 },
+      'Krabi|Koh Lanta': { rows:['🚗 Drive + short ferry: 2–2.5h'], rec:'Drive + Ferry', hours:2.5 },
+      'Krabi|Phi Phi': { rows:['⛴ Ferry: 1.5–2h'], rec:'Ferry', hours:2 },
+      'Koh Samui|Koh Phangan': { rows:['⛴ Ferry: 20–40 min'], rec:'Ferry', hours:.7 },
+      'Koh Samui|Koh Tao': { rows:['⛴ Ferry: 1.5–2.5h'], rec:'Ferry', hours:2 },
+      'Koh Phangan|Koh Tao': { rows:['⛴ Ferry: 1–1.5h'], rec:'Ferry', hours:1.25 },
+      'Bangkok|Koh Samui': { rows:['✈ Flight: 1h 10m','🚆 Train + ferry: 12h+'], rec:'Flight', hours:1.25 }
+    };
+
+    const routeLibraries = [
+      { id:'hidden-islands', name:'Hidden Islands + Nature Route', focus:['Hidden Gems','Road Trips','Nature','Islands','Photography'], stops:['Bangkok','Khao Sok','Koh Yao Noi','Krabi'], baseHours:9 },
+      { id:'northern-loop', name:'Northern Road Trip Route', focus:['Road Trips','Nature','Cafés','Photography','Temples'], stops:['Bangkok','Chiang Mai','Pai','Chiang Rai'], baseHours:8 },
+      { id:'slow-north', name:'Slow Northern Hidden Route', focus:['Hidden Gems','Road Trips','Cafés','Nature','Quiet'], stops:['Bangkok','Chiang Mai','Chiang Dao','Pai','Mae Hong Son'], baseHours:12 },
+      { id:'andaman-classic', name:'Andaman Coast Route', focus:['Beaches','Islands','Luxury Resorts','Food','Photography'], stops:['Bangkok','Phuket','Koh Yao Noi','Krabi'], baseHours:6 },
+      { id:'gulf-party', name:'Gulf Island Social Route', focus:['Nightlife','Party','Beaches','Diving','Islands'], stops:['Bangkok','Koh Samui','Koh Phangan','Koh Tao'], baseHours:5 },
+      { id:'central-short', name:'Short Central Escape', focus:['Food','Temples','Nature','Quick Escape','Culture'], stops:['Bangkok','Kanchanaburi','Pattaya'], baseHours:5 }
+    ];
+
+    const destinationNames = destinations.map(d => d.name);
+    const tripLength = document.getElementById('tripLength');
+    const adventureRange = document.getElementById('adventureRange');
+    const partyRange = document.getElementById('partyRange');
+    const hiddenRange = document.getElementById('hiddenRange');
+    const generateBtn = document.getElementById('generateJourney');
+    const pendingRoute = document.getElementById('pendingRoute');
+    const routeResult = document.getElementById('routeResult');
+    const itinerary = document.getElementById('itinerary');
+    const routeSvg = document.getElementById('routeSvg');
+    const fromSelect = document.getElementById('fromDest');
+    const toSelect = document.getElementById('toDest');
+    const travelOutput = document.getElementById('travelOutput');
+    const hiddenToggle = document.getElementById('hiddenToggle');
+    const selectedText = document.getElementById('selectedText');
+
+    let generated = false;
+    let routeState = [];
+    let smartRoute = [];
+    let selectedRouteId = 'hidden-islands';
+
+    function getDest(name){ return destinations.find(d => d.name === name); }
+    function selectedGroup(){ return document.querySelector('input[name="group"]:checked').value; }
+    function selectedInterests(){ return [...document.querySelectorAll('#interests input:checked')].map(i=>i.value); }
+
+    function renderPins(){
+      const layer = document.getElementById('pinsLayer');
+      layer.innerHTML = destinations.map(dest => `
+        <button class="pin ${dest.type === 'hidden' ? 'hidden-gem' : 'popular'}" data-dest="${dest.name}" style="left:${dest.x}%;top:${dest.y}%">${dest.name}</button>
+      `).join('');
+      layer.querySelectorAll('.pin').forEach(pin => pin.addEventListener('click', () => handlePinClick(pin.dataset.dest)));
+    }
+
+    function fillSelects(){
+      destinationNames.forEach(dest => {
+        fromSelect.add(new Option(dest, dest));
+        toSelect.add(new Option(dest, dest));
+      });
+      fromSelect.value = 'Bangkok';
+      toSelect.value = 'Chiang Mai';
+      updateTravelOutput();
+    }
+
+    function getTravelKey(a,b){
+      return travelTimes[`${a}|${b}`] ? `${a}|${b}` : travelTimes[`${b}|${a}`] ? `${b}|${a}` : null;
+    }
+
+    function legHours(a,b){
+      const key = getTravelKey(a,b);
+      if(key) return travelTimes[key].hours;
+      return 4;
+    }
+
+    function routeHours(route){
+      return route.reduce((sum, stop, index) => index === 0 ? 0 : sum + legHours(route[index - 1].name, stop.name), 0);
+    }
+
+    function updateTravelOutput(){
+      const a = fromSelect.value;
+      const b = toSelect.value;
+      const key = getTravelKey(a,b);
+      if(a === b){
+        travelOutput.innerHTML = `<strong>${a}</strong><p class="muted">Select two different destinations to compare travel time.</p>`;
+        return;
+      }
+      if(key){
+        const info = travelTimes[key];
+        travelOutput.innerHTML = `<strong>${a} ➜ ${b}</strong><ul>${info.rows.map(row=>`<li>${row}</li>`).join('')}</ul><span class="recommend">Recommended: ${info.rec}</span>`;
+      } else {
+        travelOutput.innerHTML = `<strong>${a} ➜ ${b}</strong><p class="muted">Custom connection. Suggested approach: combine local transfer, ferry/flight, and one buffer day.</p><span class="recommend">Recommended: Check route fit</span>`;
+      }
+    }
+
+    function setRegion(destName){
+      const data = regionData[destName] || regionData['Bangkok'];
+      document.getElementById('regionTitle').textContent = data.title;
+      document.getElementById('regionCopy').textContent = data.copy;
+      document.getElementById('stayText').textContent = data.stay;
+      document.getElementById('popularText').textContent = data.popular;
+      document.getElementById('vibePills').innerHTML = data.vibe.map(v=>`<span class="pill">${v}</span>`).join('');
+    }
+
+    function toggleHidden(){
+      const show = hiddenToggle.checked;
+      document.querySelectorAll('.hidden-gem').forEach(el => el.classList.toggle('show', show));
+      document.querySelectorAll('.popular').forEach(el => el.classList.toggle('dim', show));
+    }
+
+    function pickRoute(){
+      const interests = selectedInterests();
+      const hidden = Number(hiddenRange.value);
+      const party = Number(partyRange.value);
+      const adventure = Number(adventureRange.value);
+      let best = routeLibraries[0];
+      let bestScore = -Infinity;
+
+      routeLibraries.forEach(route => {
+        let score = 0;
+        interests.forEach(item => { if(route.focus.includes(item)) score += 3; });
+        if(hidden > 65 && route.focus.includes('Hidden Gems')) score += 4;
+        if(hidden < 35 && route.id === 'andaman-classic') score += 2;
+        if(adventure > 65 && (route.focus.includes('Adventure') || route.focus.includes('Road Trips') || route.focus.includes('Nature'))) score += 2;
+        if(adventure < 35 && route.focus.includes('Luxury Resorts')) score += 3;
+        if(party > 60 && (route.focus.includes('Nightlife') || route.focus.includes('Party'))) score += 5;
+        if(Number(tripLength.value) <= 4 && route.id === 'central-short') score += 6;
+        if(Number(tripLength.value) >= 10 && (route.id === 'slow-north' || route.id === 'hidden-islands')) score += 2;
+        if(score > bestScore){ bestScore = score; best = route; }
+      });
+      selectedRouteId = best.id;
+      return best;
+    }
+
+    function distributeNights(stopNames, totalNights){
+      let names = [...stopNames];
+      if(totalNights <= 4) names = names.slice(0, Math.min(3, names.length));
+      if(totalNights === 6 && names.length > 3) names = names.slice(0, 3);
+      if(totalNights === 8 && names.length > 4) names = names.slice(0, 4);
+      const route = names.map((name, index) => ({ name, nights: index === 0 ? 1 : 1 }));
+      let remaining = totalNights - route.reduce((s, r) => s + r.nights, 0);
+      let cursor = 0;
+      while(remaining > 0){
+        const priority = route.map((stop, index) => {
+          const dest = getDest(stop.name);
+          let weight = index === 0 ? 1 : 2;
+          if(dest && dest.tags.some(t => ['Islands','Beaches','Nature','Hidden Gems','Mountains'].includes(t))) weight += 1;
+          if(stop.nights >= 3) weight -= 2;
+          return { index, weight };
+        }).sort((a,b) => b.weight - a.weight);
+        const target = priority[cursor % priority.length].index;
+        route[target].nights += 1;
+        remaining -= 1;
+        cursor += 1;
+      }
+      return route;
+    }
+
+    function generateSmartRoute(scroll = true){
+      const route = pickRoute();
+      const nights = Number(tripLength.value);
+      smartRoute = distributeNights(route.stops, nights);
+      routeState = smartRoute.map(stop => ({...stop}));
+      generated = true;
+      document.body.classList.add('generated');
+      pendingRoute.classList.add('hidden');
+      routeResult.classList.remove('hidden');
+      generateBtn.textContent = 'Update My Thailand Journey';
+      document.getElementById('generationTitle').textContent = 'Journey generated';
+      document.getElementById('generationCopy').textContent = 'Now customize the route from the map, or change preferences and update the journey.';
+      document.getElementById('changeHint').textContent = 'Change preferences anytime, then click Update My Thailand Journey.';
+      renderRoute();
+      setRegion(routeState[0].name);
+      if(scroll) document.getElementById('map').scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+
+    function renderRoute(){
+      renderItinerary();
+      renderMapRoute();
+      renderComplexity();
+      renderRouteSummary();
+      updateBudget();
+    }
+
+    function renderRouteSummary(){
+      const nights = Number(tripLength.value);
+      const group = selectedGroup();
+      const interests = selectedInterests();
+      const routeName = routeLibraries.find(r => r.id === selectedRouteId)?.name || 'Custom Thailand Route';
+      document.getElementById('routeTitle').textContent = routeName;
+      document.getElementById('routeSummary').textContent = `${nights} nights · ${group} · ${interests.slice(0,4).join(', ') || 'Balanced travel'}`;
+    }
+
+    function renderItinerary(){
+      itinerary.innerHTML = routeState.map((stop, index) => `
+        <div class="stop">
+          <div class="stop-dot"></div>
+          <div class="stop-card">
+            <strong>${stop.name}</strong>
+            <span>${stop.nights} ${stop.nights > 1 ? 'nights' : 'night'}</span>
+            <button type="button" aria-label="Remove ${stop.name}" data-remove="${index}">Remove</button>
+          </div>
+        </div>
+      `).join('');
+      itinerary.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => removeStop(Number(btn.dataset.remove)));
+      });
+    }
+
+    function renderMapRoute(){
+      const pins = document.querySelectorAll('.pin');
+      pins.forEach(pin => pin.classList.toggle('in-route', routeState.some(stop => stop.name === pin.dataset.dest)));
+      const lines = [];
+      for(let i = 1; i < routeState.length; i++){
+        const a = getDest(routeState[i - 1].name);
+        const b = getDest(routeState[i].name);
+        if(a && b){
+          lines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(57,217,200,.9)" stroke-width=".7" stroke-linecap="round" />`);
+          lines.push(`<circle cx="${b.x}" cy="${b.y}" r="1.1" fill="rgba(255,209,102,.95)" />`);
+        }
+      }
+      const first = getDest(routeState[0]?.name);
+      routeSvg.innerHTML = `${lines.join('')}${first ? `<circle cx="${first.x}" cy="${first.y}" r="1.2" fill="rgba(57,217,200,.95)" />` : ''}`;
+      toggleHidden();
+    }
+
+    function renderComplexity(){
+      const hours = routeHours(routeState);
+      const nights = Number(tripLength.value);
+      const transitPercent = Math.round((hours / (nights * 24)) * 100);
+      const status = document.getElementById('complexityStatus');
+      document.getElementById('travelHours').textContent = `Travel Time: ${Math.round(hours * 10) / 10} Hours Total`;
+      const fill = Math.min(100, Math.max(10, hours * 5.8));
+      document.getElementById('meterFill').style.width = `${fill}%`;
+      if(hours >= 15 || transitPercent > 9){
+        status.className = 'status bad';
+        status.textContent = '🔴 Overloaded';
+        document.getElementById('warningText').textContent = `${transitPercent}% of your vacation will be spent in transit. Consider removing one long-haul destination.`;
+      } else if(hours >= 10 || transitPercent > 6){
+        status.className = 'status mid';
+        status.textContent = '🟡 Balanced';
+        document.getElementById('warningText').textContent = 'This route works, but one extra buffer day would make it smoother.';
+      } else {
+        status.className = 'status good';
+        status.textContent = '🟢 Efficient';
+        document.getElementById('warningText').textContent = 'This route keeps transit controlled, so the group has more time for experiences.';
+      }
+    }
+
+    function handlePinClick(destName){
+      if(!generated) return;
+      setRegion(destName);
+      const exists = routeState.some(stop => stop.name === destName);
+      if(exists){
+        const index = routeState.findIndex(stop => stop.name === destName);
+        removeStop(index);
+        selectedText.textContent = `${destName} removed from your route.`;
+      } else {
+        routeState.push({ name: destName, nights: 1 });
+        selectedRouteId = 'custom';
+        selectedText.textContent = `${destName} added. Complexity meter updated.`;
+        renderRoute();
+      }
+      if(routeState.length >= 2){
+        fromSelect.value = routeState[Math.max(0, routeState.length - 2)].name;
+        toSelect.value = routeState[routeState.length - 1].name;
+        updateTravelOutput();
+      }
+    }
+
+    function removeStop(index){
+      if(routeState.length <= 2){
+        selectedText.textContent = 'Keep at least two destinations in the journey.';
+        return;
+      }
+      const removed = routeState.splice(index, 1)[0];
+      selectedRouteId = 'custom';
+      selectedText.textContent = `${removed.name} removed. Route updated.`;
+      renderRoute();
+    }
+
+    function resetSmartRoute(){
+      if(!generated) return;
+      routeState = smartRoute.map(stop => ({...stop}));
+      selectedText.textContent = 'Smart route restored.';
+      renderRoute();
+    }
+
+    function clearManualSelection(){
+      if(!generated){
+        selectedText.textContent = 'Generate a route first. Then you can customize it here.';
+        return;
+      }
+      resetSmartRoute();
+    }
+
+    function updateLabels(){
+      document.getElementById('tripLengthLabel').textContent = `${tripLength.value} Nights`;
+      document.getElementById('styleOne').textContent = `${adventureRange.value}% Adventure`;
+      document.getElementById('styleTwo').textContent = `${partyRange.value}% Party`;
+      document.getElementById('styleThree').textContent = `${hiddenRange.value}% Hidden Gems`;
+      if(generated){
+        document.getElementById('changeHint').textContent = 'Preferences changed. Click Update My Thailand Journey to refresh the map.';
+      }
+      updateBudget();
+    }
+
+    function updateBudget(){
+      const nights = Number(tripLength.value);
+      const hotel = document.getElementById('hotelType').value;
+      const transport = document.getElementById('transportType').value;
+      const food = document.getElementById('foodType').value;
+      const hotelRate = { budget:24, mid:35, premium:58, luxury:105 }[hotel];
+      const foodRate = { street:14, mix:22, dining:36 }[food];
+      const transportCost = { public:55, cars:90, private:140, flights:210 }[transport];
+      const flightCost = nights >= 8 ? 320 : nights >= 6 ? 240 : 160;
+      const hotelCost = hotelRate * nights;
+      const foodCost = foodRate * nights;
+      const total = flightCost + hotelCost + foodCost + transportCost;
+      document.getElementById('flightCost').textContent = `$${flightCost}`;
+      document.getElementById('hotelCost').textContent = `$${hotelCost}`;
+      document.getElementById('foodCost').textContent = `$${foodCost}`;
+      document.getElementById('transportCost').textContent = `$${transportCost}`;
+      document.getElementById('totalCost').textContent = `$${total}`;
+    }
+
+    generateBtn.addEventListener('click', () => generateSmartRoute(true));
+    document.getElementById('regenerateRoute').addEventListener('click', () => generateSmartRoute(false));
+    document.getElementById('resetCustom').addEventListener('click', resetSmartRoute);
+    document.getElementById('scrollToMap').addEventListener('click', () => document.getElementById('map').scrollIntoView({ behavior:'smooth', block:'start' }));
+    document.getElementById('clearRoute').addEventListener('click', clearManualSelection);
+    fromSelect.addEventListener('change', updateTravelOutput);
+    toSelect.addEventListener('change', updateTravelOutput);
+    hiddenToggle.addEventListener('change', toggleHidden);
+
+    ['change','input'].forEach(evt => {
+      tripLength.addEventListener(evt, updateLabels);
+      adventureRange.addEventListener(evt, updateLabels);
+      partyRange.addEventListener(evt, updateLabels);
+      hiddenRange.addEventListener(evt, updateLabels);
+      document.querySelectorAll('input[name="group"], #interests input').forEach(el => el.addEventListener(evt, updateLabels));
+    });
+    ['groupSize','hotelType','transportType','foodType'].forEach(id => document.getElementById(id).addEventListener('input', updateBudget));
+    ['hotelType','transportType','foodType'].forEach(id => document.getElementById(id).addEventListener('change', updateBudget));
+
+    renderPins();
+    fillSelects();
+    toggleHidden();
+    updateLabels();
+  </script>
+</body>
+</html>
